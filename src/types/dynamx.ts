@@ -11,7 +11,7 @@ export interface DynamxFile {
 export interface Dependency {
   readonly file: string;
   readonly content: Buffer | string;
-  readonly type: 'image' | 'text' | 'audio';
+  readonly type: 'image' | 'text' | 'audio' | 'binary';
 }
 
 export interface ObjFile {

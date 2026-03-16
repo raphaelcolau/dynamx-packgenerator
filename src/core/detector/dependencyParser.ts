@@ -123,8 +123,8 @@ async function resolveCollisionFiles(dir: string, packsDir: string, fs: FileSyst
   const dcFiles = await fs.glob('*.dc', { cwd: path.join(packsDir, dir) });
   const results: Dependency[] = [];
   for (const file of dcFiles) {
-    const content = await fs.readFile(path.join(packsDir, dir, file));
-    results.push({ file: dir + file, content, type: 'text' });
+    const content = await fs.readFileBuffer(path.join(packsDir, dir, file));
+    results.push({ file: dir + file, content, type: 'binary' });
   }
   return results;
 }
