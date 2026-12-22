@@ -34,7 +34,11 @@ export async function parseSoundDependencies(
   return dependencies;
 }
 
-const INLINE_SOUND_PATTERNS = ['HornSound:', 'SirenSound:'] as const;
+const INLINE_SOUND_PATTERNS = [
+  'HornSound:', 'SirenSound:', 'IndicatorsSound:', 'LockSound:',
+  'DoorOpenSound:', 'DoorCloseSound:',
+  'ReversingSound:', 'HandbrakeSoundOn:', 'HandbrakeSoundOff:',
+] as const;
 
 export async function parseInlineSoundDependencies(
   file: DynamxFile, packsDir: string, fs: FileSystemPort, logger: Logger

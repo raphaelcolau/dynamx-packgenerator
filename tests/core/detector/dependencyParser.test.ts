@@ -172,6 +172,33 @@ describe('parseInlineSoundDependencies', () => {
     expect(result.map(d => d.file)).toContain('mypack/assets/dynamxmod/sounds/siren.ogg');
   });
 
+  it.each([
+    'HornSound', 'SirenSound', 'IndicatorsSound', 'LockSound',
+    'DoorOpenSound', 'DoorCloseSound',
+    'ReversingSound', 'HandbrakeSoundOn', 'HandbrakeSoundOff',
+  ])('bundles the sound declared by %s, even inside a block', async (key) => {
+    const file = createDynamxFile({
+      type: FileType.Vehicle,
+      content: `Name: Truck\r\nBlock{\r\n    ${key}: sub/sample\r\n}`,
+      dir: 'mypack/vehicle_truck.dynx',
+    });
+    fs.addFile('/packs/mypack/assets/dynamxmod/sounds/sub/sample.ogg', 'audio');
+    const result = await parseInlineSoundDependencies(file, '/packs', fs, logger);
+    expect(result.map(d => d.file)).toEqual(['mypack/assets/dynamxmod/sounds/sub/sample.ogg']);
+    expect(logger.getErrors()).toHaveLength(0);
+  });
+
+  it('ignores DefaultSounds, which points to a .dynx file', async () => {
+    const file = createDynamxFile({
+      type: FileType.Vehicle,
+      content: 'DefaultSounds: mypack.sounds_truck',
+      dir: 'mypack/vehicle_truck.dynx',
+    });
+    const result = await parseInlineSoundDependencies(file, '/packs', fs, logger);
+    expect(result).toEqual([]);
+    expect(logger.getErrors()).toHaveLength(0);
+  });
+
   it('handles path with subdirectory (horn/car)', async () => {
     const file = createDynamxFile({
       type: FileType.Vehicle,
